@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted platform administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student or landlord registration profile containing PII and ML preference vector inputs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "nationalId": { "type": "string", "minLength": 10, "maxLength": 20, "pattern": "^[0-9]{2}-[0-9]{6,7}-[A-Z]-[0-9]{2}$" },
+        "accountRole": { "type": "string", "enum": ["student", "landlord"] },
+        "gender": { "type": "string", "enum": ["female", "male", "other"] },
+        "university": { "type": "string", "enum": ["UZ", "NUST", "MSU", "HIT", "CUT", "AU", "BUSE", "GZU"] },
+        "budgetUsd": { "type": "number" },
+        "maxDistanceKm": { "type": "number" },
+        "preferredRoomType": { "type": "string", "enum": ["any", "single", "twin", "shared3", "shared4"] },
+        "wantedServices": { "type": "array" },
+        "landlordVerified": { "type": "boolean" },
+        "registered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "phone",
+        "nationalId",
+        "accountRole",
+        "gender",
+        "university",
+        "budgetUsd",
+        "maxDistanceKm",
+        "preferredRoomType",
+        "wantedServices",
+        "landlordVerified",
+        "registered",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "Student accommodation property listing with 4 to 8 photos, utilities, coordinates, and bed inventory.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "landlordName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "landlordPhone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "landlordVerified": { "type": "boolean" },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "title": { "type": "string", "minLength": 4, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 12, "maxLength": 1000 },
+        "university": { "type": "string", "enum": ["UZ", "NUST", "MSU", "HIT", "CUT", "AU", "BUSE", "GZU"] },
+        "suburb": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "pricePerHeadUsd": { "type": "number" },
+        "depositUsd": { "type": "number" },
+        "roomType": { "type": "string", "enum": ["single", "twin", "shared3", "shared4"] },
+        "sharingCapacity": { "type": "number" },
+        "totalBeds": { "type": "number" },
+        "availableBeds": { "type": "number" },
+        "genderPolicy": { "type": "string", "enum": ["female", "male", "mixed"] },
+        "services": { "type": "array" },
+        "nearbyPlaces": { "type": "array" },
+        "photos": { "type": "array" },
+        "houseRules": { "type": "string", "maxLength": 500 },
+        "isStarterCatalog": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "landlordName",
+        "landlordPhone",
+        "landlordVerified",
+        "approvalStatus",
+        "title",
+        "description",
+        "university",
+        "suburb",
+        "address",
+        "lat",
+        "lng",
+        "distanceKm",
+        "pricePerHeadUsd",
+        "depositUsd",
+        "roomType",
+        "sharingCapacity",
+        "totalBeds",
+        "availableBeds",
+        "genderPolicy",
+        "services",
+        "nearbyPlaces",
+        "photos",
+        "houseRules",
+        "isStarterCatalog",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Online deposit reservation linking a registered student (with National ID) to a listing and landlord.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "university": { "type": "string", "enum": ["UZ", "NUST", "MSU", "HIT", "CUT", "AU", "BUSE", "GZU"] },
+        "suburb": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "studentPhone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "studentNationalId": { "type": "string", "minLength": 10, "maxLength": 20, "pattern": "^[0-9]{2}-[0-9]{6,7}-[A-Z]-[0-9]{2}$" },
+        "studentGender": { "type": "string", "enum": ["female", "male", "other"] },
+        "landlordId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "monthlyRentUsd": { "type": "number" },
+        "depositUsd": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["ecocash", "innbucks", "card", "bank"] },
+        "paymentRef": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "moveInDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "declined", "cancelled"] },
+        "roomLabel": { "type": "string", "maxLength": 32 },
+        "checkInStatus": { "type": "string", "enum": ["pending_checkin", "active", "moved_out"] },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "listingId",
+        "listingTitle",
+        "university",
+        "suburb",
+        "studentId",
+        "studentName",
+        "studentPhone",
+        "studentNationalId",
+        "studentGender",
+        "landlordId",
+        "monthlyRentUsd",
+        "depositUsd",
+        "paymentMethod",
+        "paymentRef",
+        "moveInDate",
+        "status",
+        "roomLabel",
+        "checkInStatus",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HouseMember": {
+      "title": "HouseMember",
+      "description": "Access-control document keyed by listingId_userId granting same-house chat access.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "landlordId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "roomLabel": { "type": "string", "maxLength": 32 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "userId", "landlordId", "bookingId", "displayName", "roomLabel", "active", "createdAt", "updatedAt"]
+    },
+    "HouseMessage": {
+      "title": "HouseMessage",
+      "description": "Same-house resident chat message or official landlord broadcast update.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "senderRole": { "type": "string", "enum": ["landlord", "student", "admin"] },
+        "kind": { "type": "string", "enum": ["announcement", "chat"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "senderId", "senderName", "senderRole", "kind", "text", "createdAt"]
+    },
+    "UserInteraction": {
+      "title": "UserInteraction",
+      "description": "Online feedback signal used by the hybrid ML recommendation engine.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "enum": ["view", "save", "book", "reject"] },
+        "weight": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "listingId", "action", "weight", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Platform administrator authorization registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student and landlord registration profiles with National ID and ML preferences."
+    },
+    "/users/{userId}/interactions/{interactionId}": {
+      "schema": { "$ref": "#/entities/UserInteraction" },
+      "description": "Per-user ML feedback signals (view, save, book, reject)."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Student accommodation listings across 8 Zimbabwean universities."
+    },
+    "/listings/{listingId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/HouseMessage" },
+      "description": "Same-house resident chat and landlord broadcast updates."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Online deposit bookings and tenant room assignments."
+    },
+    "/houseMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/HouseMember" },
+      "description": "Active resident membership mapping keyed by listingId_userId."
+    }
+  }
+}
